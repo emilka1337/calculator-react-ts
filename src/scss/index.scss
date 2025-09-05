@@ -1,0 +1,89 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+@import "./variables";
+
+body {
+    margin: 0;
+    background: #343434;
+    font-family: "Roboto", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.app {
+    display: flex;
+    // justify-content: center;
+    align-items: center;
+
+    .calculator {
+        width: 414px;
+        height: 736px;
+        background: $backgroundColor;
+        padding: 52px;
+
+        .screen {
+            height: 240px;
+            color: #fff;
+            border-bottom: 1px solid $accentColor;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px 0px;
+
+            .operations {
+                font-size: 30px;
+                margin-bottom: 40px;
+                text-align: right;
+            }
+
+            .result {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+
+                span:nth-child(2) {
+                    font-size: 48px;
+                }
+            }
+        }
+
+        .buttons {
+            padding: 20px 0px;
+
+            .buttons-row {
+                display: flex;
+                justify-content: space-between;
+
+                &:not(:last-child) {
+                    margin-bottom: 20px;
+                }
+
+                button {
+                    width: $buttonSize;
+                    height: $buttonSize;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    background: #fff;
+                    color: #000;
+                    border-radius: 100%;
+                    font-size: 30px;
+                    border: none;
+                    cursor: pointer;
+                    transition: 200ms;
+                    
+                    &:active {
+                        transform: scale(0.8);
+                    }
+
+                    &.operand {
+                        background: $accentColor;
+                        color: #fff;
+                    }
+                }
+            }
+        }
+    }
+}
